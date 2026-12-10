@@ -767,3 +767,88 @@
   #detalles .invite-details-copy .detail-intro { font-size: 11px !important; margin: 3px auto !important; }
   #detalles .invite-details-layout .engagement-detail-photo { height: clamp(245px, 42svh, 285px) !important; }
 }
+
+
+
+/* Tarjeta 2: enlace separado y retrato que llena el espacio hasta el pie. */
+@media (max-width: 600px) {
+  #detalles.floating-card,
+  #detalles.floating-card:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  #detalles > .invite-details-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto minmax(0, 1fr) !important;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    gap: clamp(10px, 1.7svh, 16px) !important;
+    padding: clamp(8px, 1.3svh, 13px) 12px !important;
+    overflow: hidden !important;
+  }
+
+  #detalles .invite-details-copy {
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    text-align: center !important;
+  }
+
+  #detalles .invite-details-copy .details-map-link {
+    display: inline-block !important;
+    margin-top: clamp(9px, 1.5svh, 13px) !important;
+  }
+
+  #detalles .engagement-detail-photo,
+  #detalles .engagement-detail-photo:hover {
+    position: relative !important;
+    justify-self: center !important;
+    align-self: stretch !important;
+    width: min(68vw, 250px) !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+    margin: 0 auto !important;
+    padding: 7px !important;
+    overflow: hidden !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  #detalles .engagement-detail-photo img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  #detalles .engagement-detail-photo figcaption {
+    position: absolute !important;
+    left: 7px !important;
+    right: 7px !important;
+    bottom: 7px !important;
+    padding: 24px 8px 9px !important;
+    background: linear-gradient(transparent, rgba(39, 30, 27, .72)) !important;
+    color: #fffaf0 !important;
+    text-align: center !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, .45);
+  }
+
+  #detalles > .page-foot { flex: 0 0 auto !important; }
+}
+
+@media (max-width: 600px) and (max-height: 680px) {
+  #detalles > .invite-details-layout { gap: 7px !important; padding: 6px 10px !important; }
+  #detalles .invite-details-copy h2 { font-size: 25px !important; margin-bottom: 5px !important; }
+  #detalles .invite-details-copy .date-lockup strong { font-size: 38px !important; }
+  #detalles .invite-details-copy .venue-name { font-size: 15px !important; margin: 3px auto !important; }
+  #detalles .invite-details-copy .detail-intro { font-size: 11px !important; margin: 3px auto !important; }
+}
