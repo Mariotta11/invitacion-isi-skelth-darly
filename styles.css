@@ -616,3 +616,37 @@
     object-fit: contain !important;
   }
 }
+
+
+/* Foto de compromiso más amplia, sin recorte y con el texto sobre la imagen. */
+@media (max-width: 600px) {
+  #detalles .engagement-detail-photo,
+  #detalles .engagement-detail-photo:hover {
+    width: clamp(158px, 38vw, 195px) !important;
+    max-width: 60% !important;
+    aspect-ratio: 2 / 3 !important;
+    overflow: hidden !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  #detalles .engagement-detail-photo img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+
+  #detalles .engagement-detail-photo figcaption {
+    position: absolute !important;
+    left: 8px !important;
+    right: 8px !important;
+    bottom: 8px !important;
+    padding: 24px 8px 8px !important;
+    background: linear-gradient(transparent, rgba(39, 30, 27, .72)) !important;
+    color: #fffaf0 !important;
+    text-align: center !important;
+    font: italic 15px var(--serif) !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, .45);
+  }
+}
