@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1810" viewBox="0 0 1200 1810" role="img" aria-labelledby="t d">
+<title id="t">Guía visual para conectar la invitación a Google Sheets</title><desc id="d">Seis pasos ilustrados para preparar los correos, pegar el script, crear la hoja, compartirla, implementarla y conectar el endpoint.</desc>
+<defs>
+ <linearGradient id="bg" x2=".8" y2="1"><stop stop-color="#f8f3ec"/><stop offset="1" stop-color="#e9dfd5"/></linearGradient>
+ <linearGradient id="head" x2="1" y2="1"><stop stop-color="#758d9a"/><stop offset="1" stop-color="#4d6879"/></linearGradient>
+ <filter id="shadow" x="-.1" y="-.2" width="1.2" height="1.5"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/><feOffset dy="5" result="o"/><feComponentTransfer><feFuncA type="linear" slope=".12"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <style>.sans{font-family:Arial,sans-serif}.serif{font-family:Georgia,serif}.ink{fill:#403a37}.muted{fill:#796e69}.green{fill:#58745f}.blue{fill:#526e7c}.gold{fill:#a17b3b}.card{fill:#fffdfa;stroke:#ddd2c6;stroke-width:1.5}</style>
+</defs>
+<rect width="1200" height="1810" fill="url(#bg)"/>
+<rect x="0" y="0" width="1200" height="220" fill="url(#head)"/>
+<text x="600" y="65" text-anchor="middle" class="sans" fill="#f6efe5" font-size="15" letter-spacing="4">GUÍA PASO A PASO</text>
+<text x="600" y="122" text-anchor="middle" class="serif" fill="#fffaf4" font-size="39">Conectar la invitación</text>
+<text x="600" y="166" text-anchor="middle" class="sans" fill="#e8e1d7" font-size="21">Google Apps Script → Google Sheets → avisos a los dos</text>
+<text x="600" y="198" text-anchor="middle" class="sans" fill="#f2d995" font-size="14" letter-spacing="1.1">Sin Google Form aparte · las respuestas siguen dentro de la tarjeta</text>
+<!-- vertical path -->
+<path d="M83 288V1532" stroke="#c8b796" stroke-width="5" stroke-linecap="round"/>
+<!-- Step 1 -->
+<g filter="url(#shadow)"><rect class="card" x="130" y="245" width="1010" height="210" rx="20"/></g>
+<circle cx="83" cy="300" r="29" fill="#718996" stroke="#fffaf3" stroke-width="5"/><text x="83" y="309" text-anchor="middle" class="sans" fill="white" font-weight="700" font-size="25">1</text>
+<text x="170" y="292" class="sans blue" font-size="17" font-weight="700" letter-spacing="1.6">ESCOGE LA CUENTA ORGANIZADORA</text>
+<text x="170" y="329" class="sans ink" font-size="20">Usen una cuenta Google para crear y guardar la hoja.</text>
+<text x="170" y="361" class="sans muted" font-size="17">Ten a mano el correo de tu esposa y los dos correos de aviso.</text>
+<g transform="translate(825 270)"><rect width="270" height="145" rx="17" fill="#edf1ee"/><circle cx="73" cy="53" r="27" fill="#7d95a0"/><circle cx="196" cy="53" r="27" fill="#b99c6a"/><path d="M25 124c4-31 20-46 48-46s44 15 48 46M148 124c4-31 20-46 48-46s44 15 48 46" fill="#fffdfa" stroke="#cbbda7" stroke-width="2"/><text x="73" y="58" text-anchor="middle" class="sans" fill="white" font-size="15" font-weight="700">TÚ</text><text x="196" y="58" text-anchor="middle" class="sans" fill="white" font-size="12" font-weight="700">ESPOSA</text><path d="M109 54h50" stroke="#9a896c" stroke-width="2" stroke-dasharray="5 5"/></g>
+<!-- Step 2 -->
+<g filter="url(#shadow)"><rect class="card" x="130" y="475" width="1010" height="210" rx="20"/></g>
+<circle cx="83" cy="530" r="29" fill="#718996" stroke="#fffaf3" stroke-width="5"/><text x="83" y="539" text-anchor="middle" class="sans" fill="white" font-weight="700" font-size="25">2</text>
+<text x="170" y="522" class="sans blue" font-size="17" font-weight="700" letter-spacing="1.6">PREPARA EL SCRIPT Y LOS CORREOS</text>
+<text x="170" y="559" class="sans ink" font-size="20">Abre el archivo Code.gs, reemplaza los dos correos</text><text x="170" y="587" class="sans ink" font-size="20">y copia el código en un proyecto nuevo de Apps Script.</text>
+<text x="170" y="626" class="sans muted" font-size="16">El código está en la carpeta google-sheets del proyecto.</text>
+<g transform="translate(820 500)"><rect width="285" height="145" rx="12" fill="#26333b"/><rect width="285" height="26" rx="12" fill="#394a55"/><circle cx="17" cy="13" r="4" fill="#dbab9b"/><circle cx="32" cy="13" r="4" fill="#dec783"/><circle cx="47" cy="13" r="4" fill="#96b79c"/><text x="18" y="55" class="sans" fill="#d4dfd6" font-size="12">const NOTIFICATION_EMAILS = [</text><text x="30" y="79" class="sans" fill="#f0d58e" font-size="12">'tu-correo@...',</text><text x="30" y="101" class="sans" fill="#f0d58e" font-size="12">'correo-esposa@...'</text><text x="18" y="125" class="sans" fill="#d4dfd6" font-size="12">];</text></g>
+<!-- Step 3 -->
+<g filter="url(#shadow)"><rect class="card" x="130" y="705" width="1010" height="210" rx="20"/></g>
+<circle cx="83" cy="760" r="29" fill="#718996" stroke="#fffaf3" stroke-width="5"/><text x="83" y="769" text-anchor="middle" class="sans" fill="white" font-weight="700" font-size="25">3</text>
+<text x="170" y="752" class="sans green" font-size="17" font-weight="700" letter-spacing="1.6">EJECUTA setup() Y CREA LA HOJA</text>
+<text x="170" y="789" class="sans ink" font-size="20">Autoriza Google Sheets y Mail. Se crean dos pestañas:</text>
+<text x="170" y="823" class="sans muted" font-size="18">Resumen para cifras · Respuestas para los datos por familia.</text>
+<text x="170" y="856" class="sans muted" font-size="16">En el registro de ejecución, copia el enlace de la hoja.</text>
+<g transform="translate(825 733)"><rect width="270" height="145" rx="12" fill="#fff" stroke="#d7dcd5"/><rect width="270" height="30" rx="12" fill="#53765b"/><text x="18" y="21" class="sans" fill="white" font-size="14" font-weight="700">Google Sheets</text><rect x="12" y="42" width="106" height="24" rx="6" fill="#e8efe8"/><text x="65" y="59" text-anchor="middle" class="sans green" font-size="12" font-weight="700">Resumen</text><rect x="126" y="42" width="132" height="24" rx="6" fill="#d7e5d8"/><text x="192" y="59" text-anchor="middle" class="sans green" font-size="12" font-weight="700">Respuestas</text><path d="M15 82h240M15 101h240M15 120h240M85 82v46M171 82v46" stroke="#d8d8d0"/><path d="M18 92h62M91 92h72M178 92h67M18 111h62M91 111h72M178 111h67" stroke="#9eb19f" stroke-width="3"/></g>
+<!-- Step 4 -->
+<g filter="url(#shadow)"><rect class="card" x="130" y="935" width="1010" height="210" rx="20"/></g>
+<circle cx="83" cy="990" r="29" fill="#718996" stroke="#fffaf3" stroke-width="5"/><text x="83" y="999" text-anchor="middle" class="sans" fill="white" font-weight="700" font-size="25">4</text>
+<text x="170" y="982" class="sans blue" font-size="17" font-weight="700" letter-spacing="1.6">COMPARTE LA HOJA CON TU ESPOSA</text>
+<text x="170" y="1019" class="sans ink" font-size="20">En Sheets, pulsa Compartir, añade su correo</text><text x="170" y="1047" class="sans ink" font-size="20">y elige Editor o Lector. La hoja sigue privada.</text>
+<text x="170" y="1084" class="sans muted" font-size="16">Los correos de aviso se configuran por separado en el script.</text>
+<g transform="translate(825 962)"><rect width="270" height="145" rx="12" fill="#f7f4ed" stroke="#d8cdbf"/><text x="18" y="28" class="sans ink" font-size="16" font-weight="700">Compartir hoja</text><rect x="15" y="43" width="238" height="34" rx="7" fill="white" stroke="#c9c3b8"/><text x="25" y="65" class="sans muted" font-size="12">correo-de-tu-esposa@gmail.com</text><rect x="15" y="89" width="145" height="34" rx="7" fill="#e8eee9"/><text x="27" y="111" class="sans green" font-size="13">Editor ▾</text><rect x="181" y="89" width="72" height="34" rx="17" fill="#597a62"/><text x="217" y="111" text-anchor="middle" class="sans" fill="white" font-size="13">Enviar</text></g>
+<!-- Step 5 -->
+<g filter="url(#shadow)"><rect class="card" x="130" y="1165" width="1010" height="210" rx="20"/></g>
+<circle cx="83" cy="1220" r="29" fill="#718996" stroke="#fffaf3" stroke-width="5"/><text x="83" y="1229" text-anchor="middle" class="sans" fill="white" font-weight="700" font-size="25">5</text>
+<text x="170" y="1212" class="sans blue" font-size="17" font-weight="700" letter-spacing="1.6">IMPLEMENTA LA APLICACIÓN WEB</text>
+<text x="170" y="1249" class="sans ink" font-size="20">Implementar → Nueva implementación → Aplicación web.</text>
+<text x="170" y="1282" class="sans muted" font-size="17">Ejecutar como: Yo · Acceso: Cualquier persona</text>
+<text x="170" y="1315" class="sans muted" font-size="16">Copia la dirección que termina en /exec.</text>
+<g transform="translate(825 1192)"><rect width="270" height="145" rx="12" fill="#fff" stroke="#d5d0c8"/><text x="16" y="25" class="sans ink" font-size="15" font-weight="700">Nueva implementación</text><text x="17" y="55" class="sans muted" font-size="12">Tipo</text><rect x="83" y="39" width="169" height="27" rx="5" fill="#f4f1eb"/><text x="94" y="57" class="sans ink" font-size="12">Aplicación web</text><text x="17" y="88" class="sans muted" font-size="12">Ejecutar como</text><text x="140" y="88" class="sans ink" font-size="12">Yo</text><text x="17" y="112" class="sans muted" font-size="12">Acceso</text><text x="83" y="112" class="sans green" font-size="12" font-weight="700">Cualquier persona</text><path d="M18 127h225" stroke="#d8d1c7"/><text x="18" y="139" class="sans gold" font-size="10">URL pública /exec</text></g>
+<!-- Step 6 -->
+<g filter="url(#shadow)"><rect class="card" x="130" y="1395" width="1010" height="210" rx="20"/></g>
+<circle cx="83" cy="1450" r="29" fill="#718996" stroke="#fffaf3" stroke-width="5"/><text x="83" y="1459" text-anchor="middle" class="sans" fill="white" font-weight="700" font-size="25">6</text>
+<text x="170" y="1442" class="sans green" font-size="17" font-weight="700" letter-spacing="1.6">PEGA LA URL Y HAZ UNA PRUEBA</text>
+<text x="170" y="1479" class="sans ink" font-size="20">Pega el enlace /exec en rsvpEndpoint, publica la invitación</text><text x="170" y="1507" class="sans ink" font-size="20">en HTTPS y envía una confirmación de prueba.</text>
+<text x="170" y="1544" class="sans muted" font-size="16">Verifica la fila, el resumen y los dos correos.</text>
+<g transform="translate(825 1421)"><rect width="270" height="145" rx="12" fill="#26333b"/><rect width="270" height="27" rx="12" fill="#394a55"/><text x="18" y="19" class="sans" fill="#e5e0d7" font-size="12">config.js</text><text x="18" y="60" class="sans" fill="#d4dfd6" font-size="12">rsvpEndpoint:</text><text x="18" y="82" class="sans" fill="#f0d58e" font-size="12">'https://script.google.com/</text><text x="18" y="101" class="sans" fill="#f0d58e" font-size="12">macros/s/.../exec'</text><circle cx="234" cy="121" r="13" fill="#6e956d"/><path d="m228 121 4 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="130" y="1642" width="1010" height="92" rx="18" fill="#718996"/>
+<text x="165" y="1679" class="sans" fill="#fffaf4" font-size="17" font-weight="700">¿Qué pasa con las donaciones?</text>
+<text x="165" y="1711" class="sans" fill="#f4eee5" font-size="16">Nada: quedan aparte y no se guardan ni se notifican con este formulario.</text>
+<text x="600" y="1775" text-anchor="middle" class="sans muted" font-size="13" letter-spacing="1">ILUSTRACIONES ORIENTATIVAS · LOS NOMBRES DE MENÚ PUEDEN VARIAR UN POCO</text>
+</svg>
