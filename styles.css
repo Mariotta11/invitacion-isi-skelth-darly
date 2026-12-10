@@ -251,6 +251,54 @@
     margin:auto;
     background:#fbf7f0;
   }
+  /* Keep the location video in its own full-height playback frame. */
+  #ubicacion>.detail-card.is-arrival-playing{
+    height:calc(100svh - 82px);
+    height:calc(100dvh - 82px - env(safe-area-inset-bottom));
+    min-height:0;
+    max-height:calc(100dvh - 82px - env(safe-area-inset-bottom));
+    padding:0!important;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#fbf7f0;
+  }
+  #ubicacion>.detail-card.is-arrival-playing .arrival-guide{
+    position:absolute;
+    inset:0;
+    z-index:2;
+    display:block!important;
+    width:100%;
+    height:100%;
+    min-height:0;
+    margin:0;
+    padding:0;
+    background:#fbf7f0;
+  }
+  #ubicacion>.detail-card.is-arrival-playing .arrival-guide-title{display:none!important}
+  #ubicacion>.detail-card.is-arrival-playing .arrival-video-box{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    min-height:0;
+    margin:0;
+    border-radius:inherit;
+    background:#fbf7f0;
+  }
+  #ubicacion>.detail-card.is-arrival-playing .arrival-video-box video{
+    position:absolute;
+    inset:0;
+    display:block;
+    width:100%;
+    height:100%;
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+    background:#fbf7f0;
+  }
+  #ubicacion>.detail-card.is-arrival-playing .arrival-video-close{top:12px;right:12px;width:36px;height:36px}
   #confirmacion{
     height:auto;
     min-height:0;
