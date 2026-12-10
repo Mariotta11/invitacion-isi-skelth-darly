@@ -90,4 +90,14 @@
  document.getElementById('closeDonation').addEventListener('click',()=>{donationPopover.hidden=true;donationToggle.setAttribute('aria-expanded','false')});
  document.getElementById('copyNequi').addEventListener('click',async()=>{if(!cfg.nequiKey){showToast('La llave de Nequi se agregará cuando esté disponible.');return}try{await navigator.clipboard.writeText(cfg.nequiKey);document.getElementById('donationAfterCopy').hidden=false;showToast('¡Gracias por tu cariño y por considerar apoyarnos!')}catch(e){showToast('Llave Nequi: '+cfg.nequiKey)}});
  document.getElementById('rsvpForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget;const data=Object.fromEntries(new FormData(form).entries());data.fechaEvento='2027-02-07';data.version=pastor?'pastores':'general';data.enviadoEn=new Date().toISOString();const status=document.getElementById('formStatus');if(!cfg.rsvpEndpoint){status.textContent='Formulario de muestra: aún no está conectado a la hoja de respuestas. Al conectarlo recibirás cada confirmación en Google Sheets y por correo.';showToast('Demo: confirma el envío al conectar la hoja de respuestas.');return}try{await fetch(cfg.rsvpEndpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:new URLSearchParams(data)});status.textContent='¡Gracias! Registramos tu respuesta. Si no recibes confirmación, contáctanos directamente.';form.reset();if(pastor)document.getElementById('familyName').value='Familia pastoral Castillo Salazar'}catch(err){status.textContent='No se pudo enviar en este momento. Intenta de nuevo o avísanos por WhatsApp.'}});
+ function stopMusicWhenPageHidden(){
+  musicOn=false;
+  clearInterval(musicTimer);
+  if(songAudio){songAudio.pause();songAudio.currentTime=0}
+  if(audioCtx&&audioCtx.state==='running')audioCtx.suspend();
+  document.getElementById('musicToggle').setAttribute('aria-label','Reproducir música');
+  document.getElementById('audioControls').hidden=true;
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')stopMusicWhenPageHidden()});
+ window.addEventListener('pagehide',stopMusicWhenPageHidden);
 })();
