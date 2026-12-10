@@ -211,21 +211,23 @@
 .detail-card.is-arrival-playing .arrival-video-box video{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;background:#fbf7f0}
 .detail-card.is-arrival-playing .arrival-video-close{top:12px;right:12px;width:36px;height:36px;background:rgba(64,58,55,.66)}
 
-/* Mobile repair: use one natural page scroll; reserve a fixed-height card only
-   while the main video is playing, where its controls need a stable frame. */
+/* Mobile layout: the invitation cards share one viewport-sized frame. The RSVP
+   card remains content-sized so its full form can scroll with the page. */
 @media (max-width:600px){
-  .section:not(.story-section){
+  .section:not(.story-section):not(.rsvp-section){
     height:auto;
-    min-height:0;
+    min-height:calc(100svh - 58px);
+    min-height:calc(100dvh - 58px);
     justify-content:flex-start;
     padding:12px 0;
   }
-  .section:not(.story-section)>.floating-card{
-    height:auto;
+  .section:not(.story-section):not(.rsvp-section)>.floating-card{
+    height:calc(100svh - 82px);
+    height:calc(100dvh - 82px - env(safe-area-inset-bottom));
     min-height:0;
-    max-height:none;
-    overflow:visible;
-    overflow-y:visible;
+    max-height:calc(100dvh - 82px - env(safe-area-inset-bottom));
+    flex:0 0 auto;
+    overflow:hidden;
     scrollbar-width:none;
   }
   #invitacion>.invite-card-media.is-video-playing{
@@ -357,6 +359,55 @@
   html.rsvp-editing{scroll-behavior:auto!important;scroll-padding-top:12px}
   html.rsvp-editing .site-head{position:static;height:0;min-height:0;overflow:hidden;visibility:hidden;border:0;pointer-events:none}
   html.rsvp-editing:not([data-rsvp-field="mensaje"]) #confirmacion>.rsvp-card>.page-foot{visibility:hidden}
-  html.rsvp-editing .section:not(.story-section){min-height:0}
   html.rsvp-editing[data-rsvp-field="mensaje"] #confirmacion>.rsvp-card>.page-foot{position:sticky;bottom:0;z-index:7;margin-top:10px!important;background:#f2e9df}
+}
+
+/* Fill the shared mobile card height with the location preview and itinerary. */
+@media(max-width:600px){
+  #ubicacion>.detail-card,
+  #itinerario>.detail-card{
+    display:flex;
+    flex-direction:column;
+  }
+  #ubicacion>.detail-card .arrival-guide{
+    flex:1 1 auto;
+    width:100%;
+  }
+  #ubicacion>.detail-card .arrival-video-box{
+    flex:1 1 auto;
+    min-height:0;
+    height:auto;
+  }
+  #ubicacion>.detail-card .arrival-video-cover img{
+    object-fit:contain;
+    object-position:center;
+  }
+  #ubicacion>.detail-card .arrival-video-cover:before{
+    background-position:center 36%;
+  }
+  #ubicacion>.detail-card>.page-foot,
+  #itinerario>.detail-card>.page-foot{
+    flex:0 0 auto;
+  }
+  #itinerario>.detail-card{
+    background-position:center 22%;
+  }
+  #itinerario>.detail-card .timeline{
+    display:flex;
+    flex:1 1 auto;
+    flex-direction:column;
+    justify-content:space-evenly;
+    width:min(100%,400px);
+    margin:10px auto;
+  }
+  #itinerario>.detail-card .timeline>div{
+    flex:1 1 0;
+    min-height:42px;
+    align-items:center;
+  }
+  #itinerario>.detail-card .timeline>div:not(:last-child):before{
+    top:50%;
+    bottom:-50%;
+  }
+  #itinerario>.detail-card .timeline time{padding-top:0}
 }
