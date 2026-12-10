@@ -411,3 +411,40 @@
   }
   #itinerario>.detail-card .timeline time{padding-top:0}
 }
+/* Centrar el botón de apoyo en el pie de Confirmación */
+.rsvp-card > .page-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+}
+
+.rsvp-card > .page-foot > .last-foot-actions {
+  display: contents;
+}
+
+.rsvp-card > .page-foot > span {
+  grid-column: 1;
+}
+
+.rsvp-card .coin-button {
+  grid-column: 2;
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: auto;
+  height: auto;
+  font-size: 10px;
+}
+
+.rsvp-card .coin-button svg {
+  width: 20px !important;
+  height: 20px !important;
+  flex: 0 0 20px;
+}
+
+.rsvp-card .last-foot-actions > a {
+  grid-column: 3;
+  justify-self: end;
+}
