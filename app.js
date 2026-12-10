@@ -19,6 +19,55 @@
  const storyContent=document.getElementById('storyContent');const storyTeaser=document.getElementById('storyTeaser');const storyDisclosure=document.getElementById('storyDisclosure');
  storyDisclosure.addEventListener('toggle',()=>{if(storyDisclosure.open){storyContent.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'translateY(0)'}],{duration:600,easing:'ease-out'})}});
  document.getElementById('closeStory').addEventListener('click',async()=>{try{await storyContent.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-10px)'}],{duration:350,easing:'ease-in'}).finished}catch(e){}storyDisclosure.open=false;storyTeaser.scrollIntoView({behavior:'smooth',block:'center'})});
+ const rsvpForm=document.getElementById('rsvpForm');
+ const rsvpRoot=document.documentElement;
+ let rsvpFocusTimer=null;
+ let rsvpViewportHandler=null;
+ let rsvpFocusTimers=[];
+ function clearRsvpEditing(){
+  clearTimeout(rsvpFocusTimer);
+  rsvpFocusTimers.forEach(clearTimeout);rsvpFocusTimers=[];
+  if(rsvpViewportHandler&&window.visualViewport){window.visualViewport.removeEventListener('resize',rsvpViewportHandler);rsvpViewportHandler=null}
+  rsvpRoot.classList.remove('rsvp-editing');
+  delete rsvpRoot.dataset.rsvpField;
+ }
+ function keepRsvpFieldVisible(field){
+  if(document.activeElement!==field)return;
+  const viewport=window.visualViewport;
+  const visibleTop=viewport?viewport.offsetTop:0;
+  let visibleBottom=visibleTop+(viewport?viewport.height:window.innerHeight);
+  const stickyFooter=document.querySelector('#confirmacion>.rsvp-card>.page-foot');
+  if(field.name==='mensaje'&&stickyFooter&&getComputedStyle(stickyFooter).position==='sticky'){
+   const footerTop=stickyFooter.getBoundingClientRect().top;
+   if(footerTop<visibleBottom)visibleBottom=footerTop;
+  }
+  const rect=field.getBoundingClientRect();
+  let delta=0;
+  if(rect.bottom>visibleBottom-18)delta=rect.bottom-(visibleBottom-18);
+  else if(rect.top<visibleTop+12)delta=rect.top-(visibleTop+12);
+  if(delta)window.scrollTo({top:window.scrollY+delta,behavior:'auto'});
+ }
+ function scheduleRsvpFieldCheck(field,delays=[120,360,680]){
+  delays.forEach(delay=>rsvpFocusTimers.push(setTimeout(()=>keepRsvpFieldVisible(field),delay)));
+ }
+ rsvpForm.addEventListener('focusin',event=>{
+  const field=event.target;
+  if(!field.matches('input,select,textarea'))return;
+  rsvpRoot.classList.add('rsvp-editing');
+  rsvpRoot.dataset.rsvpField=field.name||'';
+  clearTimeout(rsvpFocusTimer);
+  rsvpFocusTimers.forEach(clearTimeout);rsvpFocusTimers=[];
+  if(rsvpViewportHandler&&window.visualViewport){window.visualViewport.removeEventListener('resize',rsvpViewportHandler)}
+  rsvpViewportHandler=()=>scheduleRsvpFieldCheck(field,[120,320]);
+  if(window.visualViewport){window.visualViewport.addEventListener('resize',rsvpViewportHandler)}
+  rsvpFocusTimer=setTimeout(()=>scheduleRsvpFieldCheck(field,[0,220,520]),120);
+ });
+ rsvpForm.addEventListener('focusout',()=>{
+  setTimeout(()=>{
+   const active=document.activeElement;
+   if(!rsvpForm.contains(active)||!active.matches('input,select,textarea'))clearRsvpEditing();
+  },100);
+ });
  const donationPopover=document.getElementById('donationPopover');const donationToggle=document.getElementById('donationToggle');const nequiDisplay=document.getElementById('nequiDisplay');
  const nequiFlip=document.getElementById('nequiFlip');const revealNequi=document.getElementById('revealNequi');revealNequi.addEventListener('click',()=>{nequiFlip.classList.add('is-revealed');revealNequi.setAttribute('aria-expanded','true')});
  if(cfg.nequiKey){nequiDisplay.textContent=cfg.nequiKey.replace(/(\d{3})(\d{3})(\d{4})/,'$1 · $2 · $3')}
