@@ -448,3 +448,28 @@
   grid-column: 3;
   justify-self: end;
 }
+
+//--------------------------//
+/* Mantiene estables las tarjetas al hacer scroll en iPhone */
+@media (max-width: 600px) {
+  .section:not(.story-section):not(.rsvp-section) {
+    min-height: calc(100svh - 58px) !important;
+  }
+
+  .section:not(.story-section):not(.rsvp-section) > .floating-card {
+    height: calc(100svh - 82px - env(safe-area-inset-bottom)) !important;
+    max-height: calc(100svh - 82px - env(safe-area-inset-bottom)) !important;
+  }
+
+  #invitacion > .invite-card-media.is-video-playing,
+  #ubicacion > .detail-card.is-arrival-playing {
+    height: calc(100svh - 82px - env(safe-area-inset-bottom)) !important;
+    max-height: calc(100svh - 82px - env(safe-area-inset-bottom)) !important;
+  }
+
+  .floating-card,
+  .floating-card:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+}
