@@ -927,3 +927,19 @@
 .story-final-photo{width:min(100%,320px);margin:22px auto 28px;break-inside:avoid}
 .story-final-photo .photo-slot{height:auto!important;aspect-ratio:901/1600;padding:0!important}
 .story-final-photo figcaption{border-top:1px solid #67806f;padding:6px 0;font:italic 12px/1.35 var(--serif);color:#766a5f;text-align:center}
+
+
+/* Portrait story images stay uncropped and are spaced between paragraphs. */
+.story-inline-photo{width:56%;margin:12px 0 22px 15px}
+.story-inline-photo.float-left{margin:12px 15px 22px 0}
+.story-inline-photo.float-right{margin:12px 0 22px 15px}
+.story-inline-photo .photo-slot{height:auto!important;aspect-ratio:4/5;padding:4px!important}
+.story-inline-photo .photo-slot img.story-image-loaded{object-fit:contain!important;object-position:center top!important;background:#e5ded3}
+.story-final-photo{width:62%;margin:14px 0 24px 16px}
+.story-final-photo .photo-slot{aspect-ratio:4/5!important}
+@media(max-width:600px){
+ .story-inline-photo{width:49%!important;margin-top:12px!important;margin-bottom:22px!important}
+ .story-inline-photo.float-left{margin-right:12px!important}
+ .story-inline-photo.float-right{margin-left:12px!important}
+ .story-final-photo{width:56%!important;margin:14px 0 22px 12px}
+}
