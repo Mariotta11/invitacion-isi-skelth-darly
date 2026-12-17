@@ -561,7 +561,7 @@
     max-height: calc(100svh - 82px - env(safe-area-inset-bottom, 0px)) !important;
     flex: 0 0 calc(100svh - 82px - env(safe-area-inset-bottom, 0px)) !important;
     overflow: hidden !important;
-    overscroll-behavior: none;
+    overscroll-behavior-y: auto !important;
     transform: none !important;
     transition: none !important;
   }
@@ -851,4 +851,24 @@
   #detalles .invite-details-copy .date-lockup strong { font-size: 38px !important; }
   #detalles .invite-details-copy .venue-name { font-size: 15px !important; margin: 3px auto !important; }
   #detalles .invite-details-copy .detail-intro { font-size: 11px !important; margin: 3px auto !important; }
+}
+
+
+/* Consistent vertical touch scrolling on mobile browsers, including Android Chrome.
+   Allow gestures on a card to continue scrolling the document at its top/bottom. */
+@media (max-width: 600px) {
+  html,
+  body,
+  .section:not(.story-section):not(.rsvp-section) {
+    overscroll-behavior-y: auto !important;
+    touch-action: pan-y;
+  }
+
+  .section:not(.story-section):not(.rsvp-section) > .floating-card {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
 }
