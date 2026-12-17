@@ -921,3 +921,9 @@
 @media (max-width: 600px) {
   .story-inline-photo-noviembre { width: 64% !important; }
 }
+
+
+/* Foto final de la historia: mantener el retrato completo sin deformarlo. */
+.story-final-photo{width:min(100%,320px);margin:22px auto 28px;break-inside:avoid}
+.story-final-photo .photo-slot{height:auto!important;aspect-ratio:901/1600;padding:0!important}
+.story-final-photo figcaption{border-top:1px solid #67806f;padding:6px 0;font:italic 12px/1.35 var(--serif);color:#766a5f;text-align:center}
