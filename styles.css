@@ -910,3 +910,14 @@
   object-position: center;
 }
 .story-photo-slot img.story-image-loaded + span { display: none !important; }
+
+
+/* Enlarge the first story photo for the two-photo November collage. */
+.story-inline-photo-noviembre { width: 65% !important; }
+.story-inline-photo-noviembre .photo-slot {
+  height: auto !important;
+  aspect-ratio: 4 / 3;
+}
+@media (max-width: 600px) {
+  .story-inline-photo-noviembre { width: 58% !important; }
+}
