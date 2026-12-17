@@ -854,21 +854,17 @@
 }
 
 
-/* Consistent vertical touch scrolling on mobile browsers, including Android Chrome.
-   Allow gestures on a card to continue scrolling the document at its top/bottom. */
+/* Keep invitation cards fixed while vertical gestures scroll the page on mobile. */
 @media (max-width: 600px) {
   html,
   body,
-  .section:not(.story-section):not(.rsvp-section) {
+  .section:not(.story-section):not(.rsvp-section),
+  .section:not(.story-section):not(.rsvp-section) > .floating-card {
     overscroll-behavior-y: auto !important;
     touch-action: pan-y;
   }
 
   .section:not(.story-section):not(.rsvp-section) > .floating-card {
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    overscroll-behavior-y: auto !important;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-y;
+    overflow: hidden !important;
   }
 }
