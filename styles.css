@@ -895,3 +895,18 @@
     max-height: calc(var(--invite-viewport-height) - 82px - env(safe-area-inset-bottom, 0px)) !important;
   }
 }
+
+
+/* Historia: show each uploaded photo without stretching it, keep a prompt until it exists. */
+.story-photo-slot { position: relative; overflow: hidden; }
+.story-photo-slot img { display: none !important; }
+.story-photo-slot img.story-image-loaded {
+  position: absolute;
+  inset: 0;
+  display: block !important;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.story-photo-slot img.story-image-loaded + span { display: none !important; }
