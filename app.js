@@ -1,5 +1,9 @@
 (() => {
- const cfg=window.INVITE_CONFIG||{}; const cover=document.getElementById('portada'); const invitation=document.getElementById('invitation'); const openBtn=document.getElementById('openSeal'); const toast=document.getElementById('toast'); let toastTimer; let audioCtx=null, musicTimer=null, musicOn=false, gainNode=null, storyMode=false, songAudio=null;
+ const cfg=window.INVITE_CONFIG||{};
+ function setInviteViewportHeight(){if(window.matchMedia('(max-width: 600px)').matches){document.documentElement.style.setProperty('--invite-viewport-height',window.innerHeight+'px')}}
+ setInviteViewportHeight();
+ window.addEventListener('orientationchange',()=>setTimeout(setInviteViewportHeight,150));
+ const cover=document.getElementById('portada'); const invitation=document.getElementById('invitation'); const openBtn=document.getElementById('openSeal'); const toast=document.getElementById('toast'); let toastTimer; let audioCtx=null, musicTimer=null, musicOn=false, gainNode=null, storyMode=false, songAudio=null;
  const params=new URLSearchParams(location.search); const pastor=params.get('tipo')==='pastores';
  function showToast(text){toast.textContent=text;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3500)}
  if(pastor){document.getElementById('specialNote').hidden=false;document.getElementById('specialNote').innerHTML='<strong>Pastor Jhon Freddy Castillo, hermana Alba Lucía Salazar y Sofía Castillo Salazar:</strong> con mucho cariño y gratitud queremos invitarles a acompañarnos en este día tan especial. Su guía, sus oraciones y su afecto son muy importantes para nosotros.';document.getElementById('familyName').value='Familia pastoral Castillo Salazar';document.title='Una invitación especial · Familia pastoral';}
