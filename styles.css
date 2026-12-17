@@ -981,3 +981,52 @@
     margin:12px 0 20px 8px!important;
   }
 }
+
+
+/* Keep the original two-column story layout; only reposition and resize its photos. */
+.story-inline-photo,
+.story-inline-photo.float-left,
+.story-inline-photo.float-right,
+.story-final-photo{
+  float:right!important;
+  margin:10px 0 18px 8px!important;
+  border:0!important;
+  border-radius:0!important;
+  overflow:visible!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.story-inline-photo,
+.story-inline-photo.story-inline-photo-noviembre{width:56%!important}
+.story-inline-photo .photo-slot,
+.story-final-photo .photo-slot{
+  height:auto!important;
+  aspect-ratio:4/5!important;
+  padding:0!important;
+  border:1px solid #67806f!important;
+  border-radius:7px!important;
+  overflow:hidden!important;
+}
+.story-inline-photo .photo-slot img.story-image-loaded,
+.story-final-photo .photo-slot img.story-image-loaded{
+  object-fit:contain!important;
+  object-position:center top!important;
+  background:#e5ded3;
+}
+.story-inline-photo figcaption,
+.story-final-photo figcaption{
+  border:0!important;
+  margin:0!important;
+  padding:2px 0 0!important;
+  text-align:left!important;
+  line-height:1.25!important;
+}
+.story-final-photo{width:62%!important;margin-left:8px!important}
+.story-final-photo .photo-slot{aspect-ratio:4/5!important}
+@media(max-width:600px){
+  .story-inline-photo,
+  .story-inline-photo.story-inline-photo-noviembre,
+  .story-inline-photo.float-left,
+  .story-inline-photo.float-right{width:49%!important;margin:10px 0 18px 8px!important}
+  .story-final-photo{width:56%!important;margin:10px 0 18px 8px!important}
+}
