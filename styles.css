@@ -868,3 +868,30 @@
     overflow: hidden !important;
   }
 }
+
+
+/* Snapshot the mobile viewport once so Chrome's collapsing browser bars cannot
+   resize the invitation cards while the page scrolls. */
+@media (max-width: 600px) {
+  :root {
+    --invite-viewport-height: 100svh;
+  }
+
+  .section:not(.story-section):not(.rsvp-section) {
+    min-height: calc(var(--invite-viewport-height) - 58px) !important;
+  }
+
+  .section:not(.story-section):not(.rsvp-section) > .floating-card,
+  #detalles.floating-card {
+    height: calc(var(--invite-viewport-height) - 82px - env(safe-area-inset-bottom, 0px)) !important;
+    min-height: calc(var(--invite-viewport-height) - 82px - env(safe-area-inset-bottom, 0px)) !important;
+    max-height: calc(var(--invite-viewport-height) - 82px - env(safe-area-inset-bottom, 0px)) !important;
+    flex-basis: calc(var(--invite-viewport-height) - 82px - env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  #invitacion > .invite-card-media.is-video-playing,
+  #ubicacion > .detail-card.is-arrival-playing {
+    height: calc(var(--invite-viewport-height) - 82px - env(safe-area-inset-bottom, 0px)) !important;
+    max-height: calc(var(--invite-viewport-height) - 82px - env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
